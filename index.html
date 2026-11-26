@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Марина Орлова · главный экран</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css?v=3">
+<style>
+/* ===== чистая тема, без градиентов на фоне ===== */
+:root{--sans:"Manrope",system-ui,-apple-system,sans-serif}
+:root,[data-theme="light"]{
+  --bg:#EFEFF2; --card:#FFFFFF; --card-2:#F2F2F5;
+  --fg:#1C1B1F; --fg-2:rgba(28,27,31,.6); --fg-3:rgba(28,27,31,.4);
+  --line:rgba(28,27,31,.07); --line-2:rgba(28,27,31,.13);
+  --wine:#7A1020; --burg:#4E0000; --blue:#8CADD3; --blue-2:#5F86B8;
+  --accent:#8CADD3; --accent-fg:#1C1B1F;
+  --glass:rgba(255,255,255,.82); --glass-strong:rgba(255,255,255,.95); --glass-brd:rgba(255,255,255,1);
+  --glass-shadow:0 1px 2px rgba(28,27,31,.04),0 8px 24px -14px rgba(28,27,31,.14);
+  --online:#34C759;
+}
+[data-theme="dark"]{
+  --bg:#0F0E11; --card:#1C1B1F; --card-2:#28262C;
+  --fg:#F5F3F6; --fg-2:rgba(245,243,246,.62); --fg-3:rgba(245,243,246,.38);
+  --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.13);
+  --wine:#C0485A; --blue:#8CADD3; --blue-2:#8CADD3;
+  --glass:rgba(32,30,35,.82); --glass-strong:rgba(48,45,52,.95); --glass-brd:rgba(255,255,255,.09);
+  --glass-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 10px 30px -16px rgba(0,0,0,.8);
+}
+body{height:100vh;height:100dvh;overflow:hidden;letter-spacing:-.005em}
+
+.ph{background:linear-gradient(155deg,color-mix(in srgb,var(--blue) 28%,var(--card-2)),var(--card-2) 60%)}
+.ph::after{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:11px;left:12px;bottom:10px}
+
+/* карточки-стекло */
+.lg{position:relative;border-radius:26px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+  box-shadow:var(--glass-shadow);isolation:isolate}
+.lg::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:linear-gradient(150deg,var(--glass-brd),transparent 40%,transparent 60%,var(--glass-brd));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.lg::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;
+  background:radial-gradient(220px circle at var(--mx,30%) var(--my,0%),color-mix(in srgb,var(--blue) 14%,transparent),transparent 70%)}
+.lg:hover::after{opacity:1}
+
+.cap{font-size:12px;font-weight:600;color:var(--fg-3);letter-spacing:.01em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--fg-3);flex:none}
+.dot.on{background:var(--online);box-shadow:0 0 0 3px color-mix(in srgb,var(--online) 25%,transparent);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px transparent}}
+
+/* ===== сетка страницы ===== */
+:root{--side:clamp(280px,22vw,340px);--gap:clamp(10px,1.6vh,16px)}
+.home{height:100%;display:grid;grid-template-columns:var(--side) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px 16px;padding:12px}
+.home>.foot{grid-column:1/-1}
+
+/* ===== профиль ===== */
+.prof{display:flex;flex-direction:column;gap:14px;padding:12px;min-height:0;overflow:hidden;border-radius:30px}
+.prof__photo{width:100%;aspect-ratio:1/1;max-height:38vh;border-radius:20px;flex:none;position:relative;overflow:hidden;background:var(--card-2)}
+.prof__photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.prof__badge{position:absolute;left:10px;top:10px;z-index:3;display:flex;align-items:center;gap:7px;padding:6px 10px 6px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--glass-strong);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.prof__body{display:flex;flex-direction:column;gap:12px;padding:0 4px;flex:1;min-height:0}
+.prof h1{margin:0;font-size:clamp(32px,4.8vh,46px);line-height:.95;letter-spacing:-.04em;font-weight:740}
+.prof .role{margin:10px 0 0;font-size:15px;font-weight:600;color:var(--wine)}
+[data-theme="dark"] .prof .role{color:var(--blue)}
+.prof__text{margin:0;color:var(--fg-2);font-size:14px;line-height:1.45}
+.help{background:var(--card-2);border-radius:18px;padding:14px;display:grid;gap:10px}
+.help__h{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.help__tags{display:flex;flex-wrap:wrap;gap:6px}
+.help__tags>span{padding:6px 10px;border-radius:10px;background:var(--card);font-size:12.5px;font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.help__f{margin:0;font-size:12px;color:var(--fg-2)}
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.svc li{display:flex;justify-content:space-between;align-items:center;padding:clamp(6px,1vh,9px) 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:550}
+.svc li span:last-child{font-size:12px;color:var(--fg-3);font-weight:500}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.b{height:44px;border-radius:14px;font-weight:600;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .35s var(--spring),background-color .2s}
+.b:active{transform:scale(.96)}
+.b--solid{background:var(--fg);color:var(--bg)}
+.b--soft{background:var(--card-2)}
+
+/* ===== правая часть ===== */
+.main{min-height:0;display:flex;flex-direction:column;gap:var(--gap)}
+
+/* верхняя панель: меню слева, часы и настройки справа */
+.bar{flex:none;height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 0 6px;border-radius:18px}
+.menu{display:flex;gap:2px}
+.menu button{height:36px;padding:0 14px;border-radius:11px;font-size:14px;font-weight:600;color:var(--fg-2);display:flex;align-items:center;gap:7px;transition:background-color .2s,color .2s}
+.menu button:hover{background:var(--card-2);color:var(--fg)}
+.menu svg{width:17px;height:17px}
+.tools{display:flex;align-items:center;gap:10px}
+.clock{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--fg-3);padding-right:4px;white-space:nowrap}
+.clock b{font-size:15px;color:var(--fg);font-weight:650;font-variant-numeric:tabular-nums}
+.seg{height:34px}.seg::before{height:28px}
+.seg button{font-family:var(--sans);font-weight:650}
+.tgl{height:34px;width:58px}.tgl__knob{width:28px;height:28px}
+[data-theme="dark"] .tgl__knob{transform:translateX(24px)}
+.tgl__knob svg{width:15px;height:15px}
+
+/* сетка виджетов 4 × 3 */
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.pages,.page{display:contents}
+.dots{display:none}
+.w{min-height:0;min-width:0;overflow:hidden;padding:16px;display:flex;flex-direction:column;container-type:size;transition:transform .5s var(--spring)}
+button.w{text-align:left}
+.w:hover{transform:translateY(-2px)}
+
+@media (min-width:721px) and (orientation:landscape), (min-width:1101px){
+  .apps{grid-column:1/4;grid-row:1/3}
+  .sched{grid-column:4;grid-row:1}
+  .video{grid-column:2/4;grid-row:3;flex-direction:row}
+  .video .video__art{flex:none;height:100%;aspect-ratio:16/9;max-width:68%}
+  .video .video__meta{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;padding:4px 6px 4px 4px}
+  .wallet{grid-column:1;grid-row:3}
+  .review{grid-column:4;grid-row:2/4}
+}
+
+/* ===== приложения: свободно, как на рабочем столе iPhone ===== */
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,auto);align-content:space-evenly;justify-items:center;gap:clamp(10px,2vh,22px) 8px;padding:6px 0}
+.app{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;width:100%}
+.ico{width:clamp(58px,11vh,104px);aspect-ratio:1;border-radius:23%;display:grid;place-items:center;position:relative;overflow:hidden;color:#fff;
+  background:var(--g);box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 8px 18px -10px rgba(40,10,20,.5);transition:transform .45s var(--spring)}
+.ico::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.26),transparent 50%);pointer-events:none}
+.ico svg{width:44%;height:44%;position:relative;z-index:1}
+.ico--img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ico--img::after{display:none}
+.ico.light{color:var(--burg)}
+.app:hover .ico{transform:scale(1.07)}
+.app:active .ico{transform:scale(.9)}
+.app b{font-size:13px;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ico.folder{background:var(--card);padding:15%;display:grid;place-items:stretch;grid-template-columns:repeat(3,1fr);gap:8%;box-shadow:0 0 0 1px var(--line-2),0 8px 18px -12px rgba(0,0,0,.4)}
+.ico.folder i{border-radius:26%;background:var(--g)}
+.ico.folder::after{display:none}
+.badge{position:absolute;top:-4px;right:-4px;z-index:2;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#FF3B30;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.app .wrap{position:relative}
+
+/* ===== вертикальный плеер ===== */
+.video{padding:10px;gap:10px}
+.video__art{flex:1;min-height:0;border-radius:18px;position:relative;overflow:hidden;background:#111}
+.video__art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+.video__art .tag{position:absolute;right:10px;top:10px;padding:4px 9px;border-radius:8px;background:rgba(0,0,0,.35);color:#fff;font-size:11px;font-weight:600;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.video__meta{padding:0 4px 2px}
+.video h3{margin:2px 0 8px;font-size:15px;letter-spacing:-.02em;line-height:1.2;font-weight:700}
+.prog{height:4px;border-radius:2px;background:var(--line-2);overflow:hidden}
+.prog i{display:block;height:100%;width:0;transition:width .25s linear;background:var(--fg);border-radius:2px}
+@keyframes prog{from{width:0}to{width:100%}}
+.ctrl{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.ctrl .t{font-size:11px;color:var(--fg-3);font-variant-numeric:tabular-nums;width:28px}
+.ctrl .t:last-child{text-align:right}
+.ctrl__btns{display:flex;align-items:center;gap:4px}
+.ctrl__btns button{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--fg-2)}
+.ctrl__btns .play{width:40px;height:40px;background:var(--fg);color:var(--bg);transition:transform .35s var(--spring)}
+.ctrl__btns .play:active{transform:scale(.9)}
+.ctrl__btns svg{width:15px;height:15px}
+.play .i-pause{display:none} .playing .play .i-pause{display:block} .playing .play .i-play{display:none}
+
+/* ===== график ===== */
+.sched{gap:8px;padding:14px}
+.sched__top{display:flex;align-items:flex-start;gap:9px}
+.sched__top .dot{margin-top:5px}
+.sched__why{font-size:11.5px;color:var(--fg-3);margin-top:1px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip2{padding:2px 7px;border-radius:6px;background:var(--card-2);font-size:10.5px;font-weight:650;color:var(--fg-2);white-space:nowrap}
+.sched__main{font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.sched__hours{font-size:11.5px;color:var(--fg-2);line-height:1.4}
+.sched__hours b{color:var(--fg);font-weight:600}
+.cal{margin-top:auto;display:grid;gap:8px}
+.cal__t{font-size:11.5px;font-weight:700;text-transform:capitalize;margin-bottom:3px}
+.cal__g{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center;font-size:10px;font-variant-numeric:tabular-nums}
+.cal__g .wd{color:var(--fg-3);font-weight:650;font-size:9px}
+.cal__g span{height:clamp(13px,1.7vh,16px);display:grid;place-items:center;border-radius:5px;font-weight:550}
+.cal__g .weekend{color:var(--wine)}
+.cal__g .holiday{color:var(--wine);background:color-mix(in srgb,var(--wine) 12%,transparent)}
+.cal__g .vacation{color:var(--fg);background:color-mix(in srgb,var(--blue) 45%,transparent)}
+.cal__g .today{background:var(--fg);color:var(--bg)!important}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:10px;color:var(--fg-3)}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px}
+.lg-off{background:var(--wine)}.lg-vac{background:var(--blue)}
+@container (max-height:200px){.legend{display:none}}
+@container (max-height:330px){.cal__m--next{display:none}}
+@container (max-height:165px){.cal{display:none}}
+
+
+/* ===== услуги (Wallet) ===== */
+.wallet{justify-content:space-between;padding:14px 14px 0}
+.wallet__h{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.wallet__h b{font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.wallet__stack{position:relative;flex:1;min-height:0;margin-top:8px}
+.card{position:absolute;left:0;right:0;height:58px;border-radius:12px 12px 0 0;padding:8px 12px;display:flex;justify-content:space-between;color:#fff;font-size:12px;font-weight:650;
+  box-shadow:0 -6px 14px -8px rgba(0,0,0,.35);transition:transform .45s var(--spring)}
+.card svg{width:15px;height:15px;opacity:.85}
+.card:nth-child(1){bottom:42px;background:linear-gradient(135deg,#7A1020,#4E0000)}
+.card:nth-child(2){bottom:21px;background:linear-gradient(135deg,#A9C3E2,#6F95C4);color:#1C1B1F}
+.card:nth-child(3){bottom:0;background:linear-gradient(135deg,#3B393F,#1C1B1F)}
+.wallet:hover .card:nth-child(1){transform:translateY(-12px)}
+.wallet:hover .card:nth-child(2){transform:translateY(-6px)}
+@container (max-height:140px){.card:nth-child(1){display:none}}
+
+/* ===== отзывы ===== */
+.review{gap:8px;justify-content:space-between}
+.review__top{display:flex;justify-content:space-between;align-items:center}
+.review__q{position:relative;flex:1;min-height:0;overflow:hidden}
+.review__q blockquote{position:absolute;inset:0;margin:0;font-size:clamp(14px,1.9vh,17px);line-height:1.4;font-weight:500;letter-spacing:-.01em;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s var(--ease)}
+.review__q blockquote.on{opacity:1;transform:none}
+.review__q blockquote::before{content:"“";font-size:2.2em;line-height:0;vertical-align:-.42em;margin-right:2px;color:var(--wine);font-weight:700}
+[data-theme="dark"] .review__q blockquote::before{color:var(--blue)}
+.review__who{display:flex;align-items:center;gap:10px}
+.review__who .ph{width:28px;height:28px;border-radius:50%}
+.review__who .ph::after{display:none}
+.review__who b{font-size:13px;font-weight:650;display:block}
+.review__who span{font-size:12px;color:var(--fg-3)}
+.rdots{display:flex;gap:5px}.rdots i{width:6px;height:6px;border-radius:3px;background:var(--line-2);transition:width .4s var(--ease),background-color .3s}
+.rdots i.on{width:16px;background:var(--fg)}
+@container (max-height:150px){.review__q blockquote{font-size:13.5px;line-height:1.3}.review__who span{display:none}}
+
+
+/* ===== iOS-папка ===== */
+.fold-scrim{position:fixed;inset:0;z-index:70;background:rgba(15,10,14,.2);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);opacity:0;pointer-events:none;transition:opacity .35s}
+.fold-scrim.on{opacity:1;pointer-events:auto}
+.fold{position:fixed;z-index:75;left:50%;top:50%;width:min(520px,calc(100vw - 40px));padding:22px;border-radius:40px;
+  transform:translate(-50%,-50%) scale(.3);opacity:0;pointer-events:none;transition:transform .55s var(--spring),opacity .25s}
+.fold.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+.fold h2{margin:0 0 18px;text-align:center;font-size:26px;letter-spacing:-.03em;font-weight:700}
+.fold .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px}
+.fold .ico{width:76px;max-width:100%}
+
+@media (min-width:721px) and (max-height:720px){.prof__text{display:none}}
+@media (min-width:721px) and (max-height:640px){.help{display:none}}
+@media (min-width:721px) and (max-width:1100px){.clock span{display:none}.menu button{padding:0 10px}.menu svg{display:none}}
+
+/* ===== окна в чистом стиле ===== */
+.win .mono{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:12.5px}
+.win{border-radius:30px}
+
+/* ===== страница проекта — как карточка в App Store ===== */
+.as{display:grid;gap:22px}
+.as__head{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.as__head .ico{width:clamp(84px,12vw,112px)}
+.as__head h2{margin:0;font-size:clamp(24px,3vw,32px);letter-spacing:-.035em;font-weight:740;line-height:1.05}
+.as__head p{margin:4px 0 12px;color:var(--fg-2);font-size:14.5px}
+.as__cta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.as__cta a{white-space:nowrap}
+.as__cta .get{height:34px;padding:0 18px;border-radius:17px;background:var(--wine);color:#fff;font-weight:650;font-size:14px;display:inline-flex;align-items:center}
+[data-theme="dark"] .as__cta .get{background:var(--blue);color:#1C1B1F}
+.as__cta .ghost{height:34px;padding:0 14px;border-radius:17px;background:var(--card-2);font-weight:600;font-size:14px;display:inline-flex;align-items:center}
+.as__stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.as__stats div{padding:12px 6px;text-align:center;display:grid;gap:3px}
+.as__stats div+div{border-left:1px solid var(--line)}
+.as__stats div>span{font-size:11px;font-weight:600;color:var(--fg-3);text-transform:uppercase;letter-spacing:.03em}
+.as__stats b{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.as__shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 4px;scrollbar-width:none}
+.as__shots::-webkit-scrollbar{display:none}
+.as__shots .ph{flex:0 0 auto;height:clamp(200px,32vh,300px);border-radius:18px;scroll-snap-align:start}
+.as__shots .wide{aspect-ratio:16/10}.as__shots .tall{aspect-ratio:9/19}
+.as__text{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.as__text h4,.as__more h4{margin:0 0 6px;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.as__text p{margin:0;font-size:14px;line-height:1.5;color:var(--fg-2)}
+.as__more .row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.as__more .ico{width:min(100%,64px)}
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
+  .as__head{grid-template-columns:72px 1fr;gap:14px;align-items:start}.as__head .ico{width:72px}
+  .as__cta .get,.as__cta .ghost{padding:0 12px;font-size:13px;height:32px}
+  .as__stats b{font-size:13px;overflow-wrap:anywhere}
+  .as__stats b{font-size:14px}
+  .as__shots{margin:0 -18px;padding:0 18px 4px}
+  .as__text{grid-template-columns:1fr;gap:14px}
+}
+
+
+/* ===== кейс в формате Behance ===== */
+#w-project.win--case{width:min(1160px,calc(100vw - 48px));height:min(94vh,1100px);max-height:none}
+#w-project.win--case .win__body{padding:0}
+.case{display:flex;flex-direction:column;background:var(--card)}
+.case img,.case video,.case .ph{display:block;width:100%;height:auto;object-fit:cover}
+.case__hero .ph,.case__hero img{aspect-ratio:16/10}
+.case__intro{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,5vw,64px);padding:clamp(28px,5vw,64px) clamp(20px,6vw,72px)}
+.case__logo{width:64px!important;margin-bottom:18px}
+.case h1{margin:0;font-size:clamp(30px,4.2vw,52px);line-height:1;letter-spacing:-.04em;font-weight:780}
+.case__lead{margin:16px 0 0;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:var(--fg-2);max-width:52ch}
+.case__meta{display:grid;gap:0;align-content:start;border-top:1px solid var(--line)}
+.case__meta>div:not(.case__btns){display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.case__meta span{color:var(--fg-3);font-weight:600}
+.case__meta b{font-weight:650;text-align:right}
+.case__meta .b span{color:inherit;font-weight:inherit}
+.case__btns{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.case__btns .b{padding:0 20px;text-decoration:none}
+.case__tsr{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);padding:clamp(28px,4vw,48px) clamp(20px,6vw,72px);background:var(--card-2)}
+.case__tsr h3{margin:0 0 8px;font-size:17px;font-weight:750;letter-spacing:-.02em}
+.case__tsr p{margin:0;font-size:15px;line-height:1.55;color:var(--fg-2)}
+.case__note{padding:clamp(36px,6vw,80px) clamp(20px,10vw,160px);text-align:center}
+.case__note p{margin:0 auto;max-width:40ch;font-size:clamp(19px,2.2vw,26px);line-height:1.4;font-weight:600;letter-spacing:-.02em}
+.case__phones{display:flex;justify-content:center;gap:clamp(12px,3vw,40px);padding:clamp(32px,6vw,80px) clamp(16px,5vw,64px);background:color-mix(in srgb,var(--blue) 22%,var(--card-2))}
+.case__phones .phone{width:clamp(120px,22%,260px);flex:none;border-radius:clamp(18px,3vw,34px);box-shadow:0 30px 60px -30px rgba(0,0,0,.45),0 0 0 1px var(--line)}
+.case__grid{display:grid;grid-template-columns:1fr 1fr}
+.case__end{padding:clamp(40px,7vw,96px) clamp(20px,6vw,72px);text-align:center;display:grid;gap:12px;justify-items:center}
+.case__end h2{margin:0;font-size:clamp(26px,3.6vw,44px);letter-spacing:-.04em;font-weight:780}
+.case__end>p{margin:0;color:var(--fg-2);font-size:16px}
+.case__more{margin-top:40px;width:100%;max-width:560px;display:grid;gap:14px}
+.case__more .row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.case__more .ico{width:64px;max-width:100%}
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
+  #w-project.win--case{width:100%;height:94vh;height:94dvh}
+  .case__intro{grid-template-columns:1fr}
+  .case__tsr{grid-template-columns:1fr}
+  .case__note{text-align:left}
+  .case__phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .case__phones::-webkit-scrollbar{display:none}
+  .case__phones .phone{width:62%;scroll-snap-align:center}
+}
+
+.case__badge{display:inline-flex;margin-top:14px;padding:7px 13px;border-radius:99px;background:var(--wine);color:#fff;font-size:13px;font-weight:700}
+[data-theme="dark"] .case__badge{background:var(--blue);color:#1C1B1F}
+.case__list{padding:clamp(32px,5vw,64px) clamp(20px,6vw,72px);background:var(--card-2)}
+.case__list h3{margin:0 0 22px;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.03em;font-weight:780}
+.case__list>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.case__list>div>div{background:var(--card);border-radius:18px;padding:18px}
+.case__list>div>div>span{font-size:12px;font-weight:800;color:var(--wine)} [data-theme="dark"] .case__list>div>div>span{color:var(--blue)}
+.case__list b{display:block;margin:6px 0 6px;font-size:16px;font-weight:750;letter-spacing:-.02em}
+.case__list p{margin:0;font-size:14px;line-height:1.5;color:var(--fg-2)}
+.case__small{margin:0;padding:18px clamp(20px,6vw,72px);font-size:12.5px;color:var(--fg-3);text-align:center}
+.case__phones .phone{height:auto;aspect-ratio:auto}
+.case__phones{align-items:flex-start}
+
+
+/* ===== окно «Услуги и цены» ===== */
+#w-price{width:min(1040px,calc(100vw - 48px));max-height:min(90vh,980px)}
+.pr{display:grid;gap:18px}
+.pr__lead{margin:0;color:var(--fg-2);font-size:14.5px;max-width:62ch}
+.pr__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;align-items:start}
+.pc{background:var(--card-2);border-radius:20px;padding:16px 18px;display:grid;gap:8px}
+.pc--hot{box-shadow:inset 0 0 0 1.5px var(--wine)} [data-theme="dark"] .pc--hot{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.pc__top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pc__tag{font-size:12px;font-weight:600;color:var(--fg-3)}
+.pc__days{font-size:12px;font-weight:650;padding:4px 9px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line-2);white-space:nowrap}
+.pc h3{margin:0;font-size:17px;font-weight:750;letter-spacing:-.02em;line-height:1.2}
+.pc__price{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.pc details{margin-top:2px}
+.pc summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--wine);list-style:none;display:flex;align-items:center;gap:6px}
+[data-theme="dark"] .pc summary{color:var(--blue)}
+.pc summary::-webkit-details-marker{display:none}
+.pc summary::after{content:"+";font-size:16px;line-height:1}
+.pc details[open] summary::after{content:"–"}
+.pc ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.pc li{position:relative;padding-left:14px;font-size:13.5px;line-height:1.4;color:var(--fg-2)}
+.pc li::before{content:"";position:absolute;left:2px;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--fg-3)}
+.pr__note{margin:0;font-size:13px;color:var(--fg-3)}
+.pr__h{margin:8px 0 0;font-size:20px;font-weight:780;letter-spacing:-.03em}
+.pr__steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.ps{background:var(--card-2);border-radius:18px;padding:14px;display:grid;gap:6px;align-content:start}
+.ps>span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--card);font-weight:800;font-size:13px;box-shadow:0 0 0 1px var(--line)}
+.ps--care>span{background:var(--wine);color:#fff} [data-theme="dark"] .ps--care>span{background:var(--blue);color:#1C1B1F}
+.ps b{font-size:14px;font-weight:720}
+.ps p{margin:0;font-size:12.5px;line-height:1.45;color:var(--fg-2)}
+.pr__princ{display:flex;flex-wrap:wrap;gap:6px}
+.pr__princ>span{padding:6px 11px;border-radius:99px;font-size:12.5px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line-2)}
+.pr__cta{display:flex;justify-content:center;padding-top:4px}.pr__cta .b{padding:0 28px}
+@media (max-width:900px){.pr__steps{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){#w-price{width:100%;max-height:92vh}.pr__grid{grid-template-columns:1fr}.pr__steps{grid-template-columns:1fr}.ps{grid-template-columns:28px 1fr;column-gap:12px}.ps p{grid-column:2}}
+
+/* ===== окно «Обо мне» ===== */
+.ab{display:grid;grid-template-columns:260px 1fr;gap:26px;align-items:start}
+.ab__photo{width:100%;aspect-ratio:1;border-radius:22px;object-fit:cover;display:block;position:sticky;top:0}
+.ab__main{display:grid;gap:22px}
+.ab h2{margin:0;font-size:clamp(28px,3.4vw,40px);line-height:1;letter-spacing:-.04em;font-weight:780}
+.ab__role{margin:8px 0 0;font-weight:650;color:var(--wine)} [data-theme="dark"] .ab__role{color:var(--blue)}
+.ab__lead{margin:10px 0 0;font-size:16px;line-height:1.5;color:var(--fg-2)}
+.ab h3{margin:0 0 10px;font-size:16px;font-weight:750;letter-spacing:-.02em}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px 8px}
+.tool{display:grid;justify-items:center;gap:6px;text-align:center;font-size:11.5px;font-weight:600;color:var(--fg-2)}
+.tool i{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px;letter-spacing:-.02em;box-shadow:0 0 0 1px var(--line),0 6px 14px -8px rgba(0,0,0,.4)}
+.tool svg{width:26px;height:26px}
+.ab__card{background:var(--card-2);border-radius:20px;padding:16px}
+.ab__card p{margin:0;font-size:14.5px;line-height:1.55;color:var(--fg-2)}
+.princ{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.princ span{padding:6px 10px;border-radius:10px;background:var(--card);font-size:12.5px;font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.steps{display:grid;gap:8px;counter-reset:st}
+.step{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:12px;border-radius:16px;background:var(--card-2)}
+.step b{display:block;font-size:14.5px;font-weight:700;margin-bottom:2px}
+.step span{font-size:13px;color:var(--fg-2);line-height:1.45}
+.step__n{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--card);font-weight:800;font-size:14px;box-shadow:0 0 0 1px var(--line)}
+.step--care .step__n{background:var(--wine);color:#fff} [data-theme="dark"] .step--care .step__n{background:var(--blue);color:#1C1B1F}
+@media (max-width:720px){.ab{grid-template-columns:1fr}.ab__photo{position:static;max-height:300px}}
+
+/* ===== телефон ===== */
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
+  .home{display:flex;flex-direction:column;gap:10px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+  .main{display:contents}
+  .bar{order:-1;height:46px;padding:0 5px;border-radius:16px}
+  .bar{height:56px}
+  .menu{flex:1;min-width:0}
+  .menu button{flex:1;min-width:0;height:48px;padding:0 2px;flex-direction:column;justify-content:center;gap:3px}
+  .menu button span{display:block;font-size:9.5px;font-weight:600;line-height:1;white-space:nowrap}
+  .menu svg{width:19px;height:19px;flex:none}
+  .clock{display:none}
+  .tools{gap:6px}
+  .seg button{width:28px;font-size:10.5px}.seg::before{width:28px}html[lang="en"] .seg::before{transform:translateX(28px)}
+  .tgl{width:48px}[data-theme="dark"] .tgl__knob{transform:translateX(14px)}
+  .prof{flex:none;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:12px;padding:10px;border-radius:22px}
+  .prof__photo{width:56px;height:56px;border-radius:16px;max-height:none}
+  .prof__photo::after,.prof__badge{display:none}
+  .prof__body{display:contents}
+  .prof h1{font-size:23px}
+  .prof .role{font-size:12.5px;margin-top:3px}
+  .prof__text,.svc,.help,.btns .b--soft{display:none}
+  .btns{display:block;margin:0}
+  .btns .b--solid{height:36px;padding:0 13px;border-radius:12px;font-size:13px}
+  .grid{display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}
+  .pages{display:flex;flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -10px;padding:0 10px;gap:20px;scroll-padding:0 10px}
+  .pages::-webkit-scrollbar{display:none}
+  .page{display:grid;flex:0 0 calc(100% - 22px);scroll-snap-align:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-height:0}
+  .p1{grid-template-rows:minmax(0,1fr) auto}
+  .p2{grid-template-rows:minmax(0,1.4fr) minmax(0,1fr)}
+  .video,.wallet{grid-column:span 2;grid-row:1}
+  .app.extra{display:none}
+  .apps{grid-template-columns:repeat(4,minmax(0,1fr));grid-column:span 4;grid-row:2;gap:14px 6px;padding:4px 0 0;align-content:start}
+  .apps__h{display:none}
+  .ico{width:min(100%,60px)}
+  .sched{grid-column:1/5;grid-row:1;padding:16px}
+  .sched .cal__g{font-size:12px}.sched .cal__g span{height:21px}
+  .sched .legend{display:flex!important;font-size:11px}
+  .video .cap,.video h3{display:none}
+  .video__art{min-height:90px}
+  .review{grid-column:1/5;grid-row:2}
+  .w{border-radius:22px;padding:12px}
+  .dots{display:flex;justify-content:center;gap:7px;padding:2px 0}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--line-2);transition:background-color .3s}
+  .dots i.on{background:var(--fg)}
+  .dots{align-items:center;position:relative}
+  .swipe{position:absolute;right:4px;display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--fg-2);transition:opacity .3s}
+  .swipe svg{width:13px;height:13px;animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateX(4px)}}
+  .swipe.gone{opacity:0}
+  .fold .fgrid{grid-template-columns:repeat(3,1fr)}
+}
+/* планшет вертикально: мобильная раскладка, но просторнее */
+@media (min-width:600px) and (max-width:1100px) and (orientation:portrait){
+  .home{padding:16px 16px 20px;gap:14px}
+  .apps{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:26px 10px!important}
+  .app.extra{display:flex!important}
+  .ico{width:76px!important;max-width:100%}
+  .app b{font-size:13px}
+  .prof{grid-template-columns:88px 1fr auto}.prof__photo{width:88px;height:88px}
+  .prof h1{font-size:30px}
+  .menu button{flex-direction:row;gap:7px;height:40px}.menu button span{font-size:13px}
+}
+/* ===== скрытые пока блоки: плеер, отзывы, календарь, кошелёк ===== */
+.video,.review,.p2,.sched,.wallet,.dots{display:none!important}
+
+/* профиль: статус и направления */
+.avail{display:flex;align-items:flex-start;gap:9px;margin:0 0 10px}
+.avail .dot{margin-top:5px}
+.avail b{display:block;font-size:13.5px;font-weight:700}
+.avail span#availSub{display:block;font-size:12px;color:var(--fg-3);margin-top:1px}
+.dirs{margin-top:auto;display:grid;gap:10px}
+.dirs>b{font-size:14px;font-weight:750}
+.dirs__tags{display:flex;flex-wrap:wrap;gap:6px}
+.dirs__tags>span{padding:6px 11px;border-radius:99px;font-size:12.5px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line-2)}
+.dirs p{margin:0;font-size:12px;color:var(--fg-3)}
+.btns{margin-top:4px}
+
+/* панель проектов */
+.apps-panel{padding:20px 24px;gap:6px}
+.ap__h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.ap__hi{font-size:14px;color:var(--fg-2);font-weight:600}
+.ap__h h2{margin:2px 0 0;font-size:clamp(24px,3.4vh,32px);letter-spacing:-.035em;font-weight:780;line-height:1.05}
+.ap__h p{margin:4px 0 0;font-size:13px;color:var(--fg-3)}
+.ap__count{font-size:12px;font-weight:650;padding:5px 10px;border-radius:99px;background:var(--card-2);white-space:nowrap}
+.apps-panel .apps{flex:1;padding:0;align-content:space-evenly;grid-template-rows:repeat(2,auto);grid-template-columns:repeat(5,minmax(0,1fr))}
+.apps-panel .ico{width:clamp(52px,8.4vh,88px)}
+
+/* общие заголовки виджетов */
+.wh{margin:0;font-size:17px;font-weight:750;letter-spacing:-.02em}
+.wh{display:flex;justify-content:space-between;align-items:center}.wh__go{display:none}.wh__go svg{width:18px;height:18px;color:var(--fg-3)}
+.wbtn{margin-top:auto;width:100%;gap:8px}.wbtn svg{width:16px;height:16px}
+
+/* избранные проекты */
+.feat{padding:18px 20px;gap:12px}
+.ft__h{display:flex;justify-content:space-between;align-items:center}
+.ft__all{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--fg-2)}.ft__all svg{width:15px;height:15px}
+.ft__all:hover{color:var(--fg)}
+.ft{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ft__c{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--card-2);text-align:left;min-height:0;transition:transform .45s var(--spring)}
+.ft__c:hover{transform:translateY(-3px)}
+.ft__img{flex:1;min-height:40px;border-radius:0;width:100%;object-fit:cover;object-position:top;display:block}
+.ft__b{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px}
+.ft__b b{display:block;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft__b>span>span{font-size:12px;color:var(--fg-3)}
+.ft__b svg{width:16px;height:16px;flex:none;color:var(--fg-2)}
+
+/* услуги */
+.svc2{padding:18px 18px 16px;gap:12px}
+.sv{list-style:none;margin:0;padding:0;display:grid}
+.sv li{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;padding:clamp(7px,1.2vh,11px) 0;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600}
+.sv__i svg{width:19px;height:19px;color:var(--fg-2)}
+.sv__p{font-size:13px;color:var(--fg-2);font-weight:600;white-space:nowrap}
+
+/* контакты */
+.cont2{padding:18px;gap:12px}
+.ct{flex:1;display:grid;grid-template-columns:1fr;gap:6px;align-content:center}
+.ct a{display:flex;align-items:center;gap:12px;padding:0 14px;height:clamp(32px,4.4vh,44px);border-radius:14px;background:var(--card-2);font-size:14px;font-weight:650;color:var(--fg);transition:background-color .2s,color .2s,transform .35s var(--spring)}
+.ct a:hover{background:var(--wine);color:#fff;transform:translateY(-2px)} [data-theme="dark"] .ct a:hover{background:var(--blue);color:#1C1B1F}
+.ct svg{width:20px;height:20px;flex:none}
+.ct a span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct a svg:last-child{width:16px;height:16px;color:var(--fg-3)}
+
+/* подвал */
+.foot{flex:none;display:flex;justify-content:space-between;gap:16px;padding:0 6px;font-size:11px;color:var(--fg-3);line-height:1.3}
+
+@media (min-width:721px) and (orientation:landscape), (min-width:1101px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}
+  .apps-panel{grid-column:1/4;grid-row:1}
+  .feat{grid-column:1/4;grid-row:2}
+  .svc2{grid-column:4;grid-row:1}
+  .cont2{grid-column:4;grid-row:2}
+}
+@media (min-width:721px) and (max-height:760px){.cont2{padding:12px 14px;gap:8px}.cont2 .wh{font-size:15px}.ct{gap:4px}.ct a{height:28px;font-size:13px;border-radius:10px}.ct svg{width:17px;height:17px}}
+@media (min-width:721px) and (max-height:720px){.ap__h p,.dirs p{display:none}.ft__b>span>span{display:none}.prof__photo{max-height:30vh}.prof__body{gap:9px}.dirs__tags>span{padding:4px 9px;font-size:12px}}
+@media (max-width:720px), (max-width:1100px) and (orientation:portrait){
+  .pages{overflow:hidden}
+  .page{flex-basis:100%}
+  .p1{grid-template-rows:minmax(0,1fr) auto}
+  .apps-panel{grid-column:span 4;grid-row:1;padding:14px}
+  .ap__h p,.ap__count{display:none}
+  .ap__h h2{font-size:21px}.ap__hi{font-size:12.5px}
+  .apps-panel .apps{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .app.extra{display:none}
+  .apps-panel .ico{width:52px;max-width:100%}
+  .apps-panel .app{gap:4px}.apps-panel .app b{font-size:11.5px}
+  .apps-panel{gap:4px;padding:12px 14px}
+  .svc2{grid-column:span 4;grid-row:2;padding:14px;gap:6px;container-type:normal}
+  .apps-panel .apps{gap:10px 6px}
+  .svc2 .wbtn{display:none}
+  .wh__go{display:block}
+  .svc2{cursor:pointer}
+  .ap__hi{display:none}
+  .sv li{padding:5px 0;font-size:13px}
+  .sv li:last-child{border-bottom:0}
+  .feat,.cont2{display:none!important}
+  .avail{margin:0 0 3px;gap:6px}.avail .dot{margin-top:4px;width:7px;height:7px}
+  .avail b{font-size:11.5px;font-weight:650}.avail span#availSub{display:none}
+  .dirs{display:none}
+  .foot{flex-direction:column;gap:2px;font-size:9.5px;padding:0 2px}
+}
+</style>
+</head>
+<body>
+
+<main class="home">
+  <!-- ПРОФИЛЬ -->
+  <aside class="prof lg">
+    <div class="prof__photo"><video src="media/me-loop.mp4" poster="media/me-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Марина Орлова"></video></div>
+    <div class="prof__body">
+      <div>
+        <div class="avail"><i class="dot on"></i><div><b><span lang-ru>Открыта к проектам</span><span lang-en>Open for projects</span></b><span id="availSub"></span></div></div>
+        <h1><span lang-ru>Марина Орлова</span><span lang-en>Marina Orlova</span></h1>
+        <p class="role"><span lang-ru>Веб-дизайнер · Нейрокреатор</span><span lang-en>Web designer · AI creator</span></p>
+      </div>
+      <p class="prof__text"><span lang-ru>4+ года в веб-дизайне. Делаю сайты, которые продают, и визуалы, которые запоминают.</span><span lang-en>4+ years in web design. I build websites that sell and visuals people remember.</span></p>
+      <div class="dirs">
+        <b><span lang-ru>Направления</span><span lang-en>What I do</span></b>
+        <div class="dirs__tags">
+          <span><span lang-ru>Лендинги</span><span lang-en>Landing pages</span></span>
+          <span><span lang-ru>Многостраничные сайты</span><span lang-en>Websites</span></span>
+          <span><span lang-ru>Интернет-магазины</span><span lang-en>Online stores</span></span>
+          <span><span lang-ru>Презентации</span><span lang-en>Presentations</span></span>
+          <span><span lang-ru>Баннеры</span><span lang-en>Banners</span></span>
+          <span><span lang-ru>AI-фото и видео</span><span lang-en>AI photo & video</span></span>
+        </div>
+        <p><span lang-ru>Другие задачи — обсуждаем</span><span lang-en>Something else? Let's talk</span></p>
+      </div>
+      <div class="btns">
+        <button class="b b--solid" data-open="w-about"><span lang-ru>Подробнее</span><span lang-en>About me</span></button>
+        <button class="b b--soft" data-open="w-contacts"><span lang-ru>Контакты</span><span lang-en>Contacts</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <section class="main">
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+    <header class="bar lg">
+      <nav class="menu" id="menu"></nav>
+      <div class="tools">
+        <span class="clock" id="clock"></span>
+        <div class="seg" role="group" aria-label="Language"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+        <button class="tgl" data-theme-toggle aria-label="Theme"><span class="tgl__knob"><span class="i-sun" data-icon="sun"></span><span class="i-moon" data-icon="moon"></span></span></button>
+      </div>
+    </header>
+
+    <!-- ВИДЖЕТЫ -->
+    <div class="grid">
+      <div class="pages" id="pages">
+        <div class="page p1">
+          <section class="w lg apps-panel">
+            <header class="ap__h"><div><span class="ap__hi" id="hello"></span><h2><span lang-ru>Мои проекты</span><span lang-en>My projects</span></h2><p><span lang-ru>Нажмите на иконку — откроется кейс</span><span lang-en>Tap an icon to open the case</span></p></div><span class="ap__count" id="apcount"></span></header>
+            <nav class="apps" id="apps" aria-label="Projects"></nav>
+          </section>
+          <section class="w lg feat" id="feat"></section>
+          <section class="w lg svc2" id="svc2"></section>
+          <section class="w lg cont2" id="cont2"></section>
+          <article class="w lg sched" id="sched"></article>
+          <article class="w lg video" id="video">
+            <div class="video__art"><video id="vid" muted playsinline autoplay preload="metadata"></video><span class="tag" id="vtag">1 / 2</span></div>
+            <div class="video__meta">
+              <span class="cap"><span lang-ru>AI-видео</span><span lang-en>AI video</span></span>
+              <h3 id="vtitle"></h3>
+              <div class="prog"><i></i></div>
+              <div class="ctrl"><span class="t" id="vcur">0:00</span>
+                <div class="ctrl__btns">
+                  <button aria-label="Back" id="vprev"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L3 12zM20 6v12l-8-6z"/></svg></button>
+                  <button class="play" id="play" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg></button>
+                  <button aria-label="Forward" id="vnext"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l8-6zM4 6v12l8-6z"/></svg></button>
+                </div><span class="t" id="vdur">0:00</span></div>
+            </div>
+          </article>
+          <button class="w lg wallet" data-open="w-price">
+            <div class="wallet__h"><b><span lang-ru>Услуги<br>и стоимость</span><span lang-en>Services<br>& pricing</span></b><span class="cap">2026</span></div>
+            <div class="wallet__stack">
+              <div class="card"><span lang-ru>Сайты</span><span lang-en>Websites</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg></div>
+              <div class="card"><span lang-ru>AI-визуал</span><span lang-en>AI visuals</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></div>
+              <div class="card"><span lang-ru>Макеты</span><span lang-en>Mockups</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></div>
+            </div>
+          </button>
+          
+        </div>
+
+        <div class="page p2">
+
+
+          <article class="w lg review" id="review"></article>
+
+          
+        </div>
+      </div>
+      <div class="dots" id="dots"><span class="swipe" id="swipe"></span><i class="on"></i><i></i></div>
+    </div>
+  </section>
+  <footer class="foot"><span>© 2026 <span lang-ru>Марина Орлова</span><span lang-en>Marina Orlova</span></span><span>* <span lang-ru>Instagram принадлежит компании Meta, признанной экстремистской и запрещённой в РФ</span><span lang-en>Instagram is owned by Meta, designated extremist and banned in Russia</span></span></footer>
+</main>
+
+<div class="fold-scrim" id="fs"></div>
+<section class="fold lg" id="fold" role="dialog" aria-label="All work"><h2><span lang-ru>Все работы</span><span lang-en>All work</span></h2><div class="fgrid" id="foldG"></div></section>
+
+<script>
+
+window.MO_ICON = n => {
+  const p = {
+    folder:'<rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/>',
+    about:'<circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-4 4.4-6 8-6s6.8 2 8 6"/>',
+    price:'<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.6"/>',
+    mail:'<path d="M20 12.5c0 4.1-3.6 7.5-8 7.5-1.2 0-2.4-.25-3.4-.7L4 20.5l1.3-3.7A7.2 7.2 0 0 1 4 12.5C4 8.4 7.6 5 12 5s8 3.4 8 7.5z"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+    arrow:'<path d="M7 17L17 7M8 7h9v9"/>',
+  }[n] || "";
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+};
+</script>
+<script src="shared/dogs.js"></script>
+<script src="shared/schedule.js?v=3"></script>
+<script src="shared/core.js?v=4"></script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s), root = document.documentElement, lang = () => root.lang;
+  const L = (ru,en) => `<span lang-ru>${ru}</span><span lang-en>${en}</span>`;
+  const T = (ru,en) => lang()==="en" ? en : ru;
+
+  /* ---------- меню ---------- */
+  $("#menu").innerHTML = [["w-works","folder","Работы","Work"],["w-about","about","Обо мне","About"],["w-price","price","Стоимость","Pricing"],["w-contacts","mail","Контакты","Contacts"]]
+    .map(m=>`<button data-open="${m[0]}" aria-label="${m[2]}">${MO_ICON(m[1])}<span>${L(m[2],m[3])}</span></button>`).join("");
+
+  /* ---------- приложения ---------- */
+  const G = {
+    wine:"linear-gradient(160deg,#9A1C2E,#4E0000)", blue:"linear-gradient(160deg,#B7CDE8,#6F95C4)", ink:"linear-gradient(160deg,#4A474F,#1C1B1F)",
+    white:"linear-gradient(160deg,#FFFFFF,#ECEAF0)", steel:"linear-gradient(160deg,#9AB0CB,#5F7795)", rose:"linear-gradient(160deg,#F2D3D6,#C98C93)", milk:"linear-gradient(160deg,#FBF7F1,#E7DDCF)",
+  };
+  const I = {
+    web:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01"/>',
+    bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+    cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    play:'<path d="M8 5.5v13l10-6.5z"/>',
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    spark:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',
+    pen:'<path d="M4 20l4-1L19.5 7.5a2.1 2.1 0 0 0-3-3L5 16z"/>',
+    cup:'<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M9 3v2M12 3v2"/>',
+    grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/>',
+    heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    chat:'<path d="M20 12.5c0 4.1-3.6 7.5-8 7.5-1.2 0-2.4-.25-3.4-.7L4 20.5l1.3-3.7A7.2 7.2 0 0 1 4 12.5C4 8.4 7.6 5 12 5s8 3.4 8 7.5z"/>',
+  };
+  I.hex='<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 8.5l3 1.75v3.5L12 15.5l-3-1.75v-3.5z"/>';
+  I.hive='<path d="M8 4h8M6 8h12M5 12h14M6 16h12M8 20h8"/><circle cx="12" cy="18" r="1.4"/>';
+  I.party='<path d="M4 20l5-14 9 9z"/><path d="M14 4v2M19 9h2M17.5 5.5l1.5-1.5"/>';
+  I.build='<path d="M4 21V9l6-4v16M10 21h10V11l-6-3"/><path d="M7 11h.01M7 15h.01M14 13h2M14 17h2"/>';
+  I.glasses='<circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4M3 13l1.5-5M21 13l-1.5-5"/>';
+  I.pad='<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/>';
+  I.bee='<ellipse cx="12" cy="14" rx="4.5" ry="6"/><path d="M7.6 12.5h8.8M7.6 15.5h8.8M9.5 8.5C7 5 3.5 6 4 8.5s4 2.5 5.5 1M14.5 8.5C17 5 20.5 6 20 8.5s-4 2.5-5.5 1"/>';
+  /* реальные проекты: [коротко RU, коротко EN, цвет, иконка, светлая?, полное RU, полное EN, тип RU, тип EN] */
+  I.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>';
+  const C_HONEY="linear-gradient(160deg,#F7DD8E,#E9B949)", C_CREAM="linear-gradient(160deg,#FFFDF8,#F6EEDC)";
+  /* [коротко RU, коротко EN, фон, иконка, светлая?, полное RU, полное EN, тип RU, тип EN, картинка-иконка] */
+  const M="media/cases/";
+  const BG_BEIGE="linear-gradient(160deg,#FBF7F0,#EDE3D2)", BG_WHITE="linear-gradient(160deg,#FFFFFF,#F1EFEC)", BG_WINE="linear-gradient(160deg,#8A1626,#3A0208)", BG_INK="linear-gradient(160deg,#3A3740,#141316)", BG_BLUE="linear-gradient(160deg,#C3D6EE,#7FA2CF)";
+  /* [коротко RU, коротко EN, фон, иконка, светлая?, полное RU, полное EN, тип RU, тип EN, картинка, отступ картинки (для логотипов)] */
+  const PROJ = [
+    ["Пчеловодство","Beekeeping",BG_BEIGE,I.cap,"light","Курсы пчеловодства — Ассоциация медовых дегустаторов","Beekeeping courses — Honey Tasters Association","Лендинг обучения","Courses landing",M+"obuchenie/icon-bee.png","12%"],
+    ["Золотой мёд","Golden Honey",BG_WINE,I.bee,"","Регистрация на «Золотой мёд России 2026»","“Golden Honey of Russia 2026” registration","Промо-страница события","Event page",M+"registraciya/assoc-logo.svg","14%"],
+    ["Пасека Волковых","Volkov Apiary",BG_WHITE,I.hive,"light","Пасека Волковых","Volkov Family Apiary","Сайт-магазин пасеки","Apiary e-shop",M+"paseka/logo.png","17%"],
+    ["MOYO","MOYO",BG_INK,I.party,"","MOYO — платформа для индустрии событий","MOYO — events industry platform","Редизайн AI-платформы","AI platform redesign",M+"moyo/logo.svg","20%"],
+    ["GTA Дананг","GTA Da Nang",BG_INK,I.pad,"","GTA in Da Nang","GTA in Da Nang","Креативный проект","Creative project",M+"gta/icon.jpg"],
+    ["Про пчёл","About bees",BG_BLUE,I.bee,"","Правда-матка о пчёлах","The honest truth about bees","Креативный сайт","Creative website",M+"propchel/bee.png","8%"],
+    ["Стройка","Construction",G.steel,I.build,"","Строительная компания","Construction company","Корпоративный сайт","Corporate website"],
+    ["Оптика","Optics",G.blue,I.glasses,"","Салон оптики","Optics store","Сайт оптики","Optics website"],
+  ];
+  const APPS = PROJ.map((p,i)=>[p[0],p[1],p[2],p[3],p[4],0,i,p[9],p[10]]);
+  const icoInner = a => a[7] ? `<img src="${a[7]}" alt=""${a[8]?` style="object-fit:contain;padding:${a[8]}"`:""}>` : svg(a[3]);
+  const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const appBtn = (a,badge=true) => `<button class="app" data-open="w-project" data-proj="${a[6]}" data-title-ru="${a[0]}" data-title-en="${a[1]}"><span class="wrap"><span class="ico ${a[4]} ${a[7]?"ico--img":""}" style="--g:${a[2]}">${icoInner(a)}</span>${badge&&a[5]?`<i class="badge">${a[5]}</i>`:""}</span><b>${L(a[0],a[1])}</b></button>`;
+  $("#apps").innerHTML = APPS.map((a,i)=>appBtn(a).replace('class="app"',i>=7?'class="app extra"':'class="app"')).join("") +
+    `<button class="app" data-fold><span class="ico folder">${[...APPS,APPS[0],APPS[4]].map(a=>`<i style="--g:${a[2]}"></i>`).join("")}</span><b>${L("Все работы","All work")}</b></button>`;
+  $("#foldG").innerHTML = APPS.map(a=>appBtn(a,false)).join("");
+
+
+
+  /* ---------- окно «Услуги и цены» ---------- */
+  const PRICES = [
+    {tag:["#лендинг","#landing"], t:["Лендинг на Tilda","Landing page on Tilda"], p:["от 40 000 ₽","from 40 000 ₽"], d:["от 14 дней","from 14 days"], hot:true,
+     inc:[["Интервью, анализ конкурентов и ЦА","Interview, competitor & audience research"],["Структура, прототип, тексты и AI-фото","Structure, prototype, copy & AI photos"],["Мудборд, дизайн-концепции и полный дизайн","Moodboard, concepts & full design"],["Вёрстка на Tilda, адаптив под все устройства, анимации","Tilda build, responsive, animations"],["Домен, техническая настройка и базовое SEO","Domain, tech setup & basic SEO"],["Видеоинструкция по работе с сайтом","Video guide for your team"]]},
+    {tag:["#многостраничный","#website"], t:["Многостраничный сайт на Tilda","Multi-page website on Tilda"], p:["от 75 000 ₽","from 75 000 ₽"], d:["от 30 дней","from 30 days"],
+     inc:[["Всё, что входит в лендинг","Everything in the landing page"],["Структура и дизайн всех страниц","Structure & design of every page"],["Навигация между разделами","Navigation between sections"],["Адаптив, анимации, домен и SEO","Responsive, animations, domain & SEO"],["Видеоинструкция по работе с сайтом","Video guide for your team"]]},
+    {tag:["#магазин","#e-com"], t:["Интернет-магазин","Online store"], p:["от 95 000 ₽","from 95 000 ₽"], d:["срок обсуждаем","timeline on request"],
+     inc:[["Всё, что входит в многостраничный сайт","Everything in the multi-page site"],["Каталог и карточки товаров","Catalogue & product cards"],["Корзина, приём оплат и интеграции","Cart, payments & integrations"],["Видеоинструкция: как добавлять товары и где заказы","Video guide: products & orders"]]},
+    {tag:["#таплинк","#taplink"], t:["Сайт на Taplink","Taplink website"], p:["от 10 000 ₽","from 10 000 ₽"], d:["от 7 дней","from 7 days"],
+     inc:[["Интервью, анализ конкурентов и ЦА","Interview, competitor & audience research"],["Структура, прототип, тексты и AI-фото","Structure, prototype, copy & AI photos"],["Мудборд и дизайн","Moodboard & design"],["Вёрстка на Taplink + доработка HTML-кодом","Taplink build + custom HTML"],["Домен, настройки и базовое SEO","Domain, setup & basic SEO"],["Видеоинструкция","Video guide"]]},
+    {tag:["#дизайн","#design"], t:["Только дизайн сайта","Website design only"], p:["от 20 000 ₽","from 20 000 ₽"], d:["от 10 дней","from 10 days"],
+     inc:[["Интервью, анализ конкурентов и ЦА","Interview, competitor & audience research"],["Структура, прототип, тексты и AI-фото","Structure, prototype, copy & AI photos"],["Мудборд и дизайн-концепции","Moodboard & concepts"],["Полный дизайн + версии для планшета и телефона","Full design + tablet & mobile"],["UI-кит для разработчиков","UI kit for developers"],["Сопровождение вёрстки","Support during development"]]},
+    {tag:["#презентация","#deck"], t:["Презентации, гайды, чек-листы","Presentations, guides, checklists"], p:["от 500 ₽ / слайд","from 500 ₽ / slide"], d:["от 14 дней","from 14 days"],
+     inc:[["Интервью, анализ конкурентов и ЦА","Interview, competitor & audience research"],["Структура и прототип","Structure & prototype"],["Тексты и AI-фото","Copy & AI photos"],["Мудборд, концепция и полный дизайн","Moodboard, concept & full design"]]},
+    {tag:["#нейросети","#ai"], t:["AI-фото под запрос","Custom AI photos"], p:["от 1 000 ₽ / фото","from 1 000 ₽ / photo"], d:["от 3 дней","from 3 days"],
+     inc:[["Обсуждение деталей и ТЗ","Brief & details"],["Промпт и генерация","Prompting & generation"],["Согласование результата","Approval"],["Доработка в Photoshop","Retouch in Photoshop"]]},
+    {tag:["#нейросети","#ai"], t:["AI-видео","AI video"], p:["от 5 000 ₽ / 10 сек","from 5 000 ₽ / 10 sec"], d:["от 5 дней","from 5 days"],
+     inc:[["Обсуждение деталей и ТЗ","Brief & details"],["Промпт и генерация","Prompting & generation"],["Согласование результата","Approval"],["Цветокоррекция, если нужно","Colour grading if needed"]]},
+  ];
+  const STEPS = [
+    ["1","Знакомство и бриф","Intro & brief","Созвон, коммерческое предложение, договор, бриф.","Call, proposal, contract, brief."],
+    ["2","Анализ и прототип","Research & prototype","Ниша, конкуренты, ЦА, тексты и схема проекта. Итог — видео-презентация прототипа.","Niche, competitors, audience, copy and structure — presented on video."],
+    ["3","Мудборд и дизайн","Moodboard & design","Референсы, 1–2 концепции первых экранов, затем полный дизайн. Объясняю решения на видео.","References, 1–2 concepts, then full design — explained on video."],
+    ["4","Вёрстка","Build","Tilda или Taplink, адаптив, анимации, домен, SEO. Итог — сайт готов к работе.","Tilda or Taplink, responsive, motion, domain, SEO — ready to launch."],
+    ["!","Забота","Care","Видеоинструкции: как редактировать и куда падают заявки. И я на связи после запуска.","Video guides on editing and leads — and I stay in touch after launch."],
+  ];
+  function fillPrice(){
+    const body=document.querySelector("#w-price .win__body"); if(!body) return;
+    body.innerHTML=`<div class="pr">
+      <p class="pr__lead">${L("Стоимость зависит от объёма и сложности. Точную цену пришлю в коммерческом предложении после обсуждения проекта.","Price depends on scope and complexity. I'll send an exact quote after we discuss the project.")}</p>
+      <div class="pr__grid">${PRICES.map(x=>`<article class="pc ${x.hot?"pc--hot":""}">
+        <div class="pc__top"><span class="pc__tag">${L(x.tag[0],x.tag[1])}</span><span class="pc__days">${L(x.d[0],x.d[1])}</span></div>
+        <h3>${L(x.t[0],x.t[1])}</h3><div class="pc__price">${L(x.p[0],x.p[1])}</div>
+        <details${x.hot?" open":""}><summary>${L("Что входит","What's included")}</summary><ul>${x.inc.map(i=>`<li>${L(i[0],i[1])}</li>`).join("")}</ul></details>
+      </article>`).join("")}</div>
+      <p class="pr__note">${L("Ведение и доработка готового сайта — 1 700 ₽ / час.","Support and edits for an existing site — 1 700 ₽ / hour.")}</p>
+      <h3 class="pr__h">${L("Как я работаю","How I work")}</h3>
+      <div class="pr__steps">${STEPS.map(x=>`<div class="ps ${x[0]==="!"?"ps--care":""}"><span>${x[0]}</span><b>${L(x[1],x[2])}</b><p>${L(x[3],x[4])}</p></div>`).join("")}</div>
+      <div class="pr__princ">${[["Работа по договору","Contract"],["Чек об оплате — самозанятая","Official receipts"],["Предоплата за каждый этап","Pay per stage"],["Соблюдаю сроки","On time"],["Комфортное сотрудничество","Easy to work with"]].map(x=>`<span>${L(x[0],x[1])}</span>`).join("")}</div>
+      <div class="pr__cta"><button class="b b--solid" data-open="w-contacts">${L("Обсудить проект","Discuss a project")}</button></div>
+    </div>`;
+  }
+  document.addEventListener("DOMContentLoaded", fillPrice);
+
+  /* ---------- окна «Работы» и «Обо мне» ---------- */
+  const TOOLS = [
+    ["Figma","#1E1E1E",'<svg viewBox="0 0 24 24"><circle cx="9" cy="5" r="3" fill="#F24E1E"/><circle cx="15" cy="5" r="3" fill="#FF7262"/><circle cx="9" cy="12" r="3" fill="#A259FF"/><circle cx="15" cy="12" r="3" fill="#1ABCFE"/><circle cx="9" cy="19" r="3" fill="#0ACF83"/></svg>'],
+    ["Tilda","#FF8562","T"], ["Claude","#D97757",'<svg viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>'],
+    ["ChatGPT","#10A37F","GPT"], ["Photoshop","#001E36","Ps","#31A8FF"], ["Illustrator","#330000","Ai","#FF9A00"],
+    ["Affinity","#1B1C33","Af","#7E8CFF"], ["Nano Banana","#FFE04B","NB","#1C1B1F"], ["Seedance","#3B5BFF","Sd"],
+    ["Midjourney","#F4F2F5","Mj","#1C1B1F"], ["Kling","#0B0B0B","K","#B7FF3C"],
+  ];
+  function fillWindows(){
+    const works=document.querySelector("#w-works .win__body");
+    if(works) works.innerHTML=`<div class="fold-like" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:22px 12px">${APPS.map(a=>appBtn(a,false)).join("")}</div>`;
+    const ab=document.querySelector("#w-about .win__body");
+    if(ab) ab.innerHTML=`<div class="ab"><img class="ab__photo" src="media/about.jpg" alt="Марина Орлова">
+      <div class="ab__main">
+        <div><h2>${L("Марина Орлова","Marina Orlova")}</h2><p class="ab__role">${L("Веб-дизайнер · Нейрокреатор","Web designer · AI creator")}</p>
+          <p class="ab__lead">${L("4+ года в веб-дизайне. Делаю сайты, которые продают, и визуалы, которые запоминают.","4+ years in web design. I build websites that sell and visuals people remember.")}</p></div>
+        <div><h3>${L("Инструменты","Toolkit")}</h3><div class="kit">${TOOLS.map(t=>`<span class="tool"><i style="background:${t[1]};color:${t[3]||"#fff"}">${t[2]}</i>${t[0]}</span>`).join("")}</div></div>
+        <div class="ab__card"><h3>${L("Мой подход","My approach")}</h3>
+          <p>${L("Я не начинаю с «красиво». Сначала разбираюсь в вашей нише, конкурентах и аудитории, продумываю смыслы и структуру — и только потом рисую. На каждом этапе показываю результат на видео и объясняю решения, чтобы вам было понятно, что и зачем мы делаем.","I don't start with “pretty”. First I dig into your niche, competitors and audience, shape the message and structure — and only then design. At every stage I show the result on video and explain the decisions, so you always know what we're doing and why.")}</p>
+          <div class="princ">${[["Работа по договору","Contract"],["Чек об оплате — самозанятая","Official receipts"],["Предоплата за каждый этап","Pay per stage"],["Соблюдаю сроки","On time"],["Комфортное сотрудничество","Easy to work with"]].map(x=>`<span>${L(x[0],x[1])}</span>`).join("")}</div></div>
+        <div><h3>${L("Как строится работа","How we work")}</h3><div class="steps">
+          ${[["1","Знакомство и бриф","Intro & brief","Созвон, коммерческое предложение, договор и заполненный бриф.","Call, proposal, contract and a filled-in brief."],
+             ["2","Анализ и прототип","Research & prototype","Изучаю нишу, конкурентов и ЦА, дорабатываю тексты, собираю схему сайта.","Niche, competitors and audience research, copy, site structure."],
+             ["3","Мудборд и дизайн","Moodboard & design","Референсы, 1–2 концепции первых экранов, затем полный дизайн.","References, 1–2 concepts for the first screens, then full design."],
+             ["4","Вёрстка","Build","Tilda или Taplink, адаптив, анимации, домен и базовое SEO.","Tilda or Taplink, responsive, motion, domain and basic SEO."],
+             ["!","Забота","Care","Записываю видеоинструкции и остаюсь на связи после запуска.","Video guides for you and support after launch."]]
+            .map(x=>`<div class="step ${x[0]==="!"?"step--care":""}"><span class="step__n">${x[0]}</span><div><b>${L(x[1],x[2])}</b><span>${L(x[3],x[4])}</span></div></div>`).join("")}
+        </div></div>
+      </div></div>`;
+  }
+  document.addEventListener("DOMContentLoaded", fillWindows);
+
+  /* ---------- кейс в формате Behance ---------- */
+  /* Данные кейсов. Чтобы подставить реальные материалы — положи файлы в media/cases/<slug>/
+     и впиши пути в slides. Пока пути пустые — показываются заглушки нужного формата. */
+  const SLUGS=["obuchenie","registraciya","paseka","moyo","gta","propchel","stroyka","optika"];
+  const CASES={
+    obuchenie:{
+      client:["Ассоциация медовых дегустаторов (АМД)","Honey Tasters Association (AMD)"], link:"https://honeydegustators.ru/education", cover:M+"obuchenie/d-hero.webp",
+      role:["Структура, тексты, дизайн, вёрстка","Structure, copy, design, build"],
+      lead:["Страница обучения Ассоциации медовых дегустаторов: курсы для пчеловодов и будущих сомелье мёда — от основ до экспертного уровня.","Learning page for the Honey Tasters Association: courses for beekeepers and future honey sommeliers, from basics to expert level."],
+      task:["Вся информация о курсах жила в PDF сплошным текстом: программы, цены, даты групп, условия. Нужно было превратить её в понятную страницу, где человек быстро находит свой курс и записывается.","All course info lived in a PDF as a wall of text: programmes, prices, group dates, terms. The goal was a clear page where people quickly find their course and sign up."],
+      solution:["Разбила текст на смысловые блоки: преимущества — бенто-карточками, история курсов — таймлайном, программы — карточками с ценой, датами групп и документом об окончании. Тёплая медовая палитра, крупная типографика, заметная кнопка «Выбрать курс».","Split the text into meaningful blocks: benefits as bento cards, course history as a timeline, programmes as cards with price, dates and certificate. Warm honey palette, big type, a clear “Choose a course” button."],
+      result:["Плотный PDF стал лёгкой для чтения страницей: курс, стоимость и ближайшую группу видно за пару скроллов — и на компьютере, и с телефона.","A dense PDF became an easy-to-read page: course, price and next group are a couple of scrolls away on desktop and mobile."],
+      slides:[
+        {t:"img",src:M+"obuchenie/d-hero.webp"},
+        {t:"text",ru:"Первый экран сразу отвечает «что это и для кого», а преимущества собраны в бенто-сетку — считываются за пару секунд.",en:"The first screen answers “what and for whom” right away; benefits sit in a bento grid you read in seconds."},
+        {t:"img",src:M+"obuchenie/desktop.mp4"},
+        {t:"phones",srcs:[M+"obuchenie/m-hero.png",M+"obuchenie/mobile.mp4"]},
+        {t:"text",ru:"На телефоне карточки встают в одну колонку, а длинные описания программ читаются без зума.",en:"On mobile the cards stack into one column and long programme descriptions stay readable without zooming."},
+      ]},
+    registraciya:{
+      client:["Ассоциация медовых дегустаторов (АМД)","Honey Tasters Association (AMD)"], link:"https://honeydegustators.ru/registration2026", cover:M+"registraciya/d-hero.webp", deadline:["1 день","1 day"],
+      badge:["⚡ Сделано за 1 день","⚡ Built in 1 day"],
+      role:["Структура, дизайн, вёрстка, AI-визуал","Structure, design, build, AI visuals"],
+      lead:["Страница конференции «Современное пчеловодство: наука и практика» и финала конкурса «Золотой мёд России 2026» в РГАУ–МСХА им. Тимирязева.","Page for the “Modern beekeeping: science and practice” conference and the “Golden Honey of Russia 2026” final at Timiryazev Academy."],
+      task:["Утром — ТЗ и пачка разрозненной информации: программа двух дней, награждение, фуршет, экскурсия по ВДНХ, проживание, ссылки на регистрацию. К вечеру страница должна была работать.","In the morning — a brief and a pile of scattered info: a two-day programme, awards, a buffet, a VDNKh tour, hotels, sign-up links. By evening the page had to be live."],
+      solution:["Собрала понятный путь участника: первый экран с датой, местом и условием участия, быстрые ссылки по разделам, календарь, программа по дням с отдельными регистрациями, места для обеда на карте, отели с промокодом в один клик. Новогоднее настроение — бордово-золотая палитра, снежинки и пчёлы в шапочках.","Built a clear attendee path: a hero with date, venue and terms, quick links, a calendar, a day-by-day programme with separate sign-ups, lunch spots on the map, hotels with a one-click promo code. New Year mood — burgundy and gold, snowflakes and bees in Santa hats."],
+      result:["Страница свёрстана за один день — от ТЗ утром до готового сайта вечером. Всё о событии собрано в одном месте: что, где, когда и куда нажать.","Built in one day — from brief in the morning to a live page in the evening. Everything about the event in one place: what, where, when and where to click."],
+      slides:[
+        {t:"img",src:M+"registraciya/d-hero.webp"},
+        {t:"list",ru:"Что делает страницу удобной",en:"What makes it easy to use",items:[
+          ["Всё кликабельно","Everything is clickable","Регистрация, экскурсия, фуршет, трансляция, маршрут и места на Яндекс Картах — по одной кнопке.","Sign-ups, tour, buffet, live stream, route and places on the map — one tap each."],
+          ["Живой календарь","Live calendar","Подсвечивает сегодняшний день и ведёт к нужному событию — обновляется сам до дня мероприятия.","Highlights today and links to each event — updates itself until the event day."],
+          ["Промокод в один клик","One-click promo code","Скидка на отель копируется кнопкой «Скопировать», без ручного набора.","The hotel discount code copies with one button."],
+          ["Быстрые якоря","Quick anchors","Чипсы под первым экраном ведут сразу в нужный раздел.","Chips under the hero jump straight to each section."]]},
+        {t:"img",src:M+"registraciya/desktop.mp4"},
+        {t:"img",src:M+"registraciya/d-calendar.webp"},
+        {t:"phones",srcs:[M+"registraciya/m-hero.webp",M+"registraciya/mobile.mp4"]},
+        {t:"text",ru:"Новогодние пасхалки: падающие снежинки и пчёлы в шапочках и шарфах — сгенерированы специально для страницы.",en:"New Year easter eggs: falling snow and bees in hats and scarves, generated especially for the page."},
+        {t:"grid",cols:3,srcs:[M+"registraciya/bee-1.webp",M+"registraciya/bee-2.webp",M+"registraciya/bee-3.webp"]},
+        {t:"small",ru:"Клиент дорабатывает страницу самостоятельно, поэтому живая версия может немного отличаться от показанной.",en:"The client edits the page on their own, so the live version may differ slightly."},
+      ]},
+    paseka:{
+      year:"2025", link:"https://pasekavolkovikh.ru/", cover:M+"paseka/d-hero.webp",
+      role:["Концепция, AI-визуал, дизайн, анимации, вёрстка","Concept, AI visuals, design, motion, build"],
+      lead:["Сайт семейной пасеки Волковых: органический мёд и продукты пчеловодства с доставкой по всей России.","Website for the Volkov family apiary: organic honey and bee products delivered across Russia."],
+      task:["Клиенты хотели креативный, запоминающийся сайт в выбранной ими стилистике — с персонажами-пчёлами, но так, чтобы продукт оставался главным героем.","The clients wanted a creative, memorable site in a style they picked — with bee characters, while keeping the product the hero."],
+      solution:["Все персонажи и сцены сгенерированы в Midjourney и собраны в единый мир: пчёлы-герои, летний луг, баночки мёда. Сайт собран на Tilda со step-by-step анимациями, история пасеки рассказана таймлайном с семейными фото, тексты проработаны.","All characters and scenes were generated in Midjourney and assembled into one world: hero bees, a summer meadow, honey jars. Built on Tilda with step-by-step animations; the apiary story is a timeline with family photos; copy reworked."],
+      result:["Креатив работает на бренд и не отвлекает от покупки: продукт показан крупно и много раз, на каждом экране понятно, куда нажать.","The creative supports the brand without distracting from buying: the product is shown big and often, and every screen has a clear next step."],
+      slides:[
+        {t:"img",src:M+"paseka/d-hero.webp"},
+        {t:"text",ru:"Первый экран — сразу продукт и персонаж: баночка мёда, пчела-герой и кнопка «Смотреть продукцию».",en:"The hero shows the product and a character at once: a honey jar, a hero bee and a “See products” button."},
+        {t:"img",src:M+"paseka/desktop.mp4"},
+        {t:"img",src:M+"paseka/d-history.webp"},
+        {t:"phones",srcs:[M+"paseka/m-hero.webp",M+"paseka/m-promo.webp",M+"paseka/mobile.mp4"]},
+        {t:"list",ru:"Решение, которое мы обсуждали",en:"A decision we discussed",items:[
+          ["Моя рекомендация","My advice","Ставить каталог вторым блоком — так обычно выше конверсия.","Put the catalogue second — that usually converts better."],
+          ["Выбор клиента","Client's choice","Сначала показать сертификаты и награды: в их регионе это главное преимущество перед конкурентами.","Show certificates and awards first — in their region it's the key edge over competitors."],
+          ["Итог","Outcome","Обсудили риски и сделали так, как важно бизнесу, — а продукт всё равно появляется на первом экране.","We talked through the risks and did what mattered to the business — the product still appears in the hero."]]},
+      ]},
+    moyo:{
+      client:["MOYO","MOYO"], link:"https://marinaorlova-design.github.io/my-own-project/index.html", cover:M+"moyo/d-home.jpg",
+      role:["Исследование, концепция, UX/UI, AI-визуал, вёрстка","Research, concept, UX/UI, AI visuals, build"],
+      lead:["Редизайн сайта MOYO — AI-платформы, где организаторы событий собирают команду, а артисты находят заказы.","Redesign of MOYO — an AI platform where event organisers build a team and artists find gigs."],
+      task:["Старый сайт встречал атмосферно, но с первого экрана было непонятно, что за продукт: «Это что вообще? Меню? Тарифы? Доступ к чему?» После сайта у людей оставалась куча вопросов.","The old site looked moody, but the first screen didn't explain the product: “What is this? Menu? Pricing? Access to what?” People left with lots of questions."],
+      solution:["Сначала разобралась, потом рисовала: бриф, 5 конкурентов, карта рынка. Нашла три пустых места на рынке — они стали преимуществами MOYO. Метафора — сайт как зал перед концертом: прожектор ищет тебя на входе. Один вход и два пути — отдельные страницы для заказчика и артиста.","Research first, design second: brief, 5 competitors, a market map. Found three gaps no competitor covers — they became MOYO's advantages. The metaphor: the site as a hall before a show, a spotlight finds you at the door. One entrance, two paths — separate pages for clients and artists."],
+      result:["Теперь сайт сам объясняет, что это за платформа и для кого. Без созвонов и встреч.","Now the site explains the platform and who it's for on its own — no calls or meetings needed."],
+      slides:[
+        {t:"img",src:M+"moyo/hero.mp4"},
+        {t:"text",ru:"Было: «IT-Booking & Creative Network» — красиво, но непонятно. Сайт рассказывал про функции, а не про то, что человек получит.",en:"Before: “IT-Booking & Creative Network” — pretty but unclear. The site listed features, not what people get."},
+        {t:"grid",cols:2,srcs:[M+"moyo/slide-02.jpg",M+"moyo/slide-04.jpg"]},
+        {t:"list",ru:"Три преимущества, которых нет у 5 конкурентов",en:"Three advantages none of the 5 competitors have",items:[
+          ["Защита денег заказчика","Client money protection","Оплата проходит через платформу — праздник состоится.","Payment goes through the platform — the event will happen."],
+          ["Показывают, как идёт подбор","Visible matching","Не обещаем подбор, а показываем: описал праздник — AI собрал команду.","We don't promise matching, we show it: describe the event, AI builds the team."],
+          ["Бонусы за приглашённых","Referral rewards","Артист зарабатывает на каждой сделке, расширяя свою сеть.","Artists earn on every deal by growing their network."]]},
+        {t:"grid",cols:2,srcs:[M+"moyo/slide-05.jpg",M+"moyo/slide-06.jpg"]},
+        {t:"text",ru:"Один вход — два пути. Заказчику важно, что праздник пройдёт, артисту — что ему заплатят. Поэтому у каждого своя страница и свои продающие заголовки.",en:"One entrance, two paths. Clients care that the event happens, artists care that they get paid — so each gets their own page and headlines."},
+        {t:"img",src:M+"moyo/d-client.jpg"},
+        {t:"img",src:M+"moyo/d-artist.jpg"},
+        {t:"phones",srcs:[M+"moyo/m-home.jpg",M+"moyo/m-client.jpg",M+"moyo/m-artist.jpg"]},
+        {t:"img",src:M+"moyo/desktop.mp4"},
+        {t:"text",ru:"Дискошар собран из фото реальных участников платформы: шар крутится, клик по фото открывает анкету.",en:"The disco ball is made of photos of real platform members: it spins, and clicking a photo opens a profile."},
+        {t:"grid",cols:2,srcs:[M+"moyo/slide-07.jpg",M+"moyo/slide-10.jpg"]},
+      ]},
+    gta:{
+      client:["Креативный проект","Creative project"], year:"2026", link:"https://danang-by-marina.pages.dev/", cover:M+"gta/d-home.jpg", platform:"Code",
+      role:["Идея, AI-визуал и видео, музыка, дизайн, код","Idea, AI visuals & video, music, design, code"],
+      lead:["Мой креативный проект: Дананг в стиле GTA. Я очень люблю этот город и серию GTA — а тут ещё выход шестой части, так что решила совместить.","My creative project: Da Nang in GTA style. I love this city and the GTA series — and with GTA VI coming out, I decided to combine them."],
+      task:["Сделать развлекательный сайт-игру о городе: чтобы его хотелось листать, кликать и исследовать, а не просто смотреть.","Make an entertaining game-like site about the city — something you want to scroll, click and explore, not just look at."],
+      solution:["Все кадры сгенерированы в стиле игры (Higgsfield, Nano Banana), видео — в Kling, музыка для радио — оригинальные AI-треки. Сайт устроен как игра: экран загрузки с подсказками, HUD с часами, деньгами и радаром, карта с миссиями и скрытыми местами, статистика, радио и телефон с чит-кодами.","All frames were generated in the game's style (Higgsfield, Nano Banana), videos in Kling, radio music is original AI tracks. The site works like a game: a loading screen with tips, a HUD with clock, money and radar, a map with missions and hidden spots, stats, radio and a phone with cheat codes."],
+      result:["Креативный проект для портфолио и для души — живой город, в который хочется «зайти поиграть».","A creative portfolio project made for fun — a living city you want to “drop in and play”."],
+      slides:[
+        {t:"img",src:M+"gta/d-home.jpg"},
+        {t:"img",src:M+"gta/kling-1.mp4"},
+        {t:"list",ru:"Сайт как игра",en:"A site that plays like a game",items:[
+          ["Экран загрузки","Loading screen","Арты и подсказки в духе GTA: «Every tourist here is a millionaire. In đồng».","Art and tips GTA-style: “Every tourist here is a millionaire. In đồng.”"],
+          ["Карта и миссии","Map & missions","8 миссий, побочные активности и 3 скрытых места на настоящей карте Дананга.","8 missions, side activities and 3 hidden spots on a real map of Da Nang."],
+          ["HUD и статистика","HUD & stats","Часы, деньги в донгах, радар, счётчик съеденных бань-ми и гудков.","Clock, money in đồng, radar, counters for bánh mì eaten and honks."],
+          ["Радио и телефон","Radio & phone","Свои AI-треки на радио и телефон с чит-кодами.","Original AI tracks on the radio and a phone with cheat codes."]]},
+        {t:"grid",cols:2,srcs:[M+"gta/loader-1-coffee.jpg",M+"gta/loader-4-banhbao.jpg"]},
+        {t:"img",src:"media/reel-city.mp4"},
+        {t:"phones",srcs:[M+"gta/m-home.jpg","media/reel-scooter.mp4"]},
+        {t:"grid",cols:2,srcs:[M+"gta/m2-golden.jpg",M+"gta/m7-hoian.jpg"]},
+        {t:"img",src:M+"gta/frame-4-standing.jpg"},
+        {t:"small",ru:"Неофициальный некоммерческий фан-концепт и пародия. Не связан с игровыми студиями и городом Дананг.",en:"Unofficial non-commercial fan concept and parody. Not affiliated with any game studio or the city of Da Nang."},
+      ]},
+    propchel:{
+      client:["Креативный проект","Creative project"], year:"2024", cover:M+"propchel/f274.jpg", badge:["🏆 Site of the Day · Design Nominees","🏆 Site of the Day · Design Nominees"],
+      role:["Идея, AI-иллюстрации, тексты, дизайн","Idea, AI illustrations, copy, design"],
+      lead:["«Правда-матка о пчёлах» — мой первый большой креативный проект: весёлый сайт с шутками и интересными фактами о пчёлах и мёде.","“The honest truth about bees” — my first big creative project: a fun site full of jokes and interesting facts about bees and honey."],
+      task:["Сделать креативный сайт так, чтобы он запоминался. Я боялась, что не будет идей, но в итоге выписала 25–30 вариантов и ещё сутки не могла определиться.","Make a creative site people remember. I was afraid I'd have no ideas, but ended up with 25–30 options and spent a day choosing."],
+      solution:["Остановилась на пчёлах: не научный и серьёзный сайт, а лёгкий и весёлый, с шутливым повествованием, отсылками и шуточками. Все иллюстрации — в Midjourney, вариантов было невероятное множество; когда увидела этих пчёл, поняла: это оно.","I chose bees: not a serious science site but a light, funny one with playful storytelling, references and jokes. All illustrations were made in Midjourney from countless options — when I saw these bees, I knew it was them."],
+      result:["Сайт получил две международные награды: Site of the Day от Design Nominees (23.10.2024) и Top Design King (19.11.2024).","The site won two international awards: Site of the Day from Design Nominees (23 Oct 2024) and Top Design King (19 Nov 2024)."],
+      slides:[
+        {t:"img",src:M+"propchel/f274.jpg"},
+        {t:"img",src:M+"propchel/desktop.mp4"},
+        {t:"img",src:M+"propchel/f275.jpg"},
+        {t:"img",src:M+"propchel/f276.jpg"},
+        {t:"img",src:M+"propchel/f277.jpg"},
+        {t:"img",src:M+"propchel/f278.jpg"},
+        {t:"img",src:M+"propchel/f279.jpg"},
+      ]},
+  };
+  const DEFAULT_SLIDES=[
+    {t:"img",ratio:"16/9",ph:"обложка-сцена · 1400 × 788"},
+    {t:"text",ru:"Главный экран и первое впечатление. 1–2 предложения о том, почему он устроен именно так.",en:"Hero screen and first impression — 1–2 sentences on why it works this way."},
+    {t:"img",ratio:"16/10",ph:"экран сайта · 1400 × 875"},
+    {t:"img",ratio:"16/10",ph:"экран сайта · 1400 × 875"},
+    {t:"phones",n:3},
+    {t:"text",ru:"Детали: типографика, цвета, AI-визуалы, анимации.",en:"Details: typography, colours, AI visuals, motion."},
+    {t:"grid",n:2},
+    {t:"img",ratio:"16/9",ph:"видео / анимация · 1400 × 788"},
+  ];
+  const media=(src,ratio,ph,cls="")=>src
+    ? (/\.mp4$/.test(src)?`<video class="${cls}" src="${src}" poster="${src.replace(/\.mp4$/,".jpg")}" autoplay muted loop playsinline preload="metadata"></video>`:`<img class="${cls}" src="${src}" alt="" loading="lazy">`)
+    : `<div class="ph ${cls}" data-ph="${ph||""}" style="aspect-ratio:${ratio}"></div>`;
+  function slideHTML(sl){
+    if(sl.t==="img") return `<div class="case__img">${media(sl.src,sl.ratio||"16/10",sl.ph)}</div>`;
+    if(sl.t==="text") return `<div class="case__note"><p>${L(sl.ru,sl.en)}</p></div>`;
+    if(sl.t==="phones") return `<div class="case__phones">${Array.from({length:sl.n||(sl.srcs||[]).length},(_,k)=>media((sl.srcs||[])[k],"9/19.5","мобилка · 390 × 844","phone")).join("")}</div>`;
+    if(sl.t==="grid") return `<div class="case__grid" style="grid-template-columns:repeat(${sl.cols||2},1fr)">${Array.from({length:sl.n||(sl.srcs||[]).length},(_,k)=>media((sl.srcs||[])[k],"1/1","деталь · 700 × 700")).join("")}</div>`;
+    if(sl.t==="list") return `<div class="case__list"><h3>${L(sl.ru,sl.en)}</h3><div>${sl.items.map((x,k)=>`<div><span>${String(k+1).padStart(2,"0")}</span><b>${L(x[0],x[1])}</b><p>${L(x[2],x[3])}</p></div>`).join("")}</div></div>`;
+    if(sl.t==="small") return `<p class="case__small">${L(sl.ru,sl.en)}</p>`;
+    return "";
+  }
+  function fillProject(i){
+    const a=APPS[i], P=PROJ[i], C=CASES[SLUGS[i]]||{}, body=document.querySelector("#w-project .win__body"); if(!body) return;
+    document.getElementById("w-project").classList.add("win--case");
+    const more=[1,2,3,4].map(k=>APPS[(i+k)%APPS.length]);
+    const role=C.role||["Прототип, дизайн, вёрстка","Prototype, design, build"];
+    const meta=[[["Клиент","Client"],C.client?L(C.client[0],C.client[1]):L(P[5],P[6])],[["Тип","Type"],L(P[7],P[8])],[["Год","Year"],C.year||"2026"],[["Роль","Role"],L(role[0],role[1])],[["Платформа","Platform"],C.platform||"Tilda"]];
+    if(C.deadline) meta.splice(3,0,[["Срок","Timeline"],L(C.deadline[0],C.deadline[1])]);
+    const tsr=[["Задача","Brief",C.task||["С чем пришёл клиент и что нужно было получить — 2–3 предложения.","What the client came with — 2–3 sentences."]],
+               ["Решение","Solution",C.solution||["Что я сделала: структура, смыслы, визуал, AI-генерации, анимации.","What I did: structure, message, visuals, AI, motion."]],
+               ["Результат","Result",C.result||["Цифры или отзыв клиента: заявки, конверсия, скорость запуска.","Numbers or feedback: leads, conversion, launch speed."]]];
+    body.innerHTML = `<article class="case">
+      <section class="case__intro">
+        <div><span class="ico ${a[4]} ${a[7]?"ico--img":""} case__logo" style="--g:${a[2]}">${icoInner(a)}</span>
+          <h1>${L(P[5],P[6])}</h1>${C.badge?`<span class="case__badge">${L(C.badge[0],C.badge[1])}</span>`:""}
+          <p class="case__lead">${L(C.lead?.[0]||"Короткое описание проекта в одно-два предложения: что это за бизнес и что мы сделали.",C.lead?.[1]||"A short one-or-two-sentence description of the business and what we built.")}</p></div>
+        <div class="case__meta">${meta.map(m=>`<div><span>${L(m[0][0],m[0][1])}</span><b>${m[1]}</b></div>`).join("")}
+          <div class="case__btns">${C.link?`<a class="b b--solid" href="${C.link}" target="_blank" rel="noopener">${L("Открыть сайт","Open site")}</a>`:""}<a class="b b--soft" href="#" data-open="w-contacts">${L("Хочу так же","I want one")}</a></div></div>
+      </section>
+      <section class="case__tsr">${tsr.map(t=>`<div><h3>${L(t[0],t[1])}</h3><p>${L(t[2][0],t[2][1])}</p></div>`).join("")}</section>
+      ${(C.slides||DEFAULT_SLIDES).map(slideHTML).join("")}
+      <section class="case__end"><h2>${L("Спасибо за внимание","Thanks for watching")}</h2>
+        <p>${L("Хотите такой же проект? Напишите — обсудим задачу.","Want a project like this? Let's talk.")}</p>
+        <div class="case__btns" style="justify-content:center"><a class="b b--solid" href="#" data-open="w-contacts">${L("Обсудить проект","Discuss a project")}</a></div>
+        <div class="case__more"><span class="cap">${L("Ещё проекты","More projects")}</span><div class="row">${more.map(m=>appBtn(m,false)).join("")}</div></div></section>
+    </article>`;
+    body.scrollTop=0;
+  }
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-proj]"); if(b) fillProject(+b.dataset.proj);});
+
+  const fold=$("#fold"), fs=$("#fs");
+  const closeFold=()=>{fold.classList.remove("on");fs.classList.remove("on")};
+  document.addEventListener("click",e=>{
+    if(e.target.closest("[data-fold]")){fold.classList.add("on");fs.classList.add("on");return}
+    if(e.target===fs||e.target.closest("#fold [data-open]")) closeFold();
+  });
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeFold()});
+
+  /* ---------- график ---------- */
+  const WD = {ru:["пн","вт","ср","чт","пт","сб","вс"],en:["M","T","W","T","F","S","S"]};
+  function renderSched(){
+    const l=lang(), s=Sched.status(), w=Sched.localWindow(l), same=Sched.sameAsMoscow(), mo=Sched.month();
+    const main = s.online ? T(`На связи до ${Sched.fmtTime(s.until,l)}`,`Online until ${Sched.fmtTime(s.until,l)}`)
+      : s.next ? T(`Отвечу ${Sched.fmtDay(s.next,l)} в ${Sched.fmtTime(s.next,l)}`,`Back ${Sched.fmtDay(s.next,l)} at ${Sched.fmtTime(s.next,l)}`) : T("Скоро вернусь","Back soon");
+    const why = {holiday:T("Праздник","Holiday"),vacation:T("Отпуск","Vacation"),weekend:T("Выходной","Day off"),evening:T("День окончен","Done for today"),early:T("Ещё не начала","Not started")}[s.reason] || "";
+    const hours = `${T("Работаю пн–пт, 12:00–18:00 МСК","Mon–Fri, 12:00–18:00 Moscow")}` + (same ? "" : `<br>${T("по вашему времени","your time")} <b>${w.from}–${w.to}${w.cross?" +1":""}</b>`);
+    $("#sched").innerHTML = `
+      <div class="sched__top"><i class="dot ${s.online?"on":""}"></i><div><div class="sched__main">${main}</div><div class="sched__why">${s.online?T("сейчас на связи","online now"):why}</div></div></div>
+      <div class="sched__hours">${hours}</div>
+      <div class="cal">${[mo, Sched.nextMonth()].map((m,k)=>`<div class="cal__m ${k?"cal__m--next":""}"><div class="cal__t">${new Date(Date.UTC(m.y,m.m,1)).toLocaleDateString(l==="en"?"en-GB":"ru-RU",{month:"long",timeZone:"UTC"})}</div>
+        <div class="cal__g">${WD[l].map(d=>`<span class="wd">${d}</span>`).join("")}${m.cells.map(c=>c?`<span class="${c.type} ${c.today?"today":""}">${c.d}</span>`:"<span></span>").join("")}</div></div>`).join("")}
+        <div class="legend"><span><i class="lg-off"></i>${T("выходные и праздники","days off & holidays")}</span><span><i class="lg-vac"></i>${T("отпуск","vacation")}</span></div></div>`;
+    return s;
+  }
+
+  /* ---------- часы в панели ---------- */
+  function renderClock(){
+    const loc=lang()==="en"?"en-GB":"ru-RU", t=(tz)=>new Date().toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit",timeZone:tz});
+    $("#clock").innerHTML = Sched.sameAsMoscow() ? `<span>${T("Москва","Moscow")}</span><b>${t("Europe/Moscow")}</b>`
+      : `<span>${T("у вас","you")}</span><b>${t(Sched.visitorTZ)}</b><span>· ${T("у Марины","Marina")}</span><b>${t("Europe/Moscow")}</b>`;
+  }
+
+
+  /* ---------- отзывы ---------- */
+  const R = [
+    ["Короткая цитата клиента о работе — одно-два предложения, по делу и с эмоцией.","A short client quote — one or two sentences, to the point and warm.","Имя Фамилия","Name Surname","кофейня","coffee shop"],
+    ["Второй отзыв: что получили, как изменились заявки, приятно ли было работать.","Second review: what they got, how leads changed, how it felt.","Имя Фамилия","Name Surname","эксперт","expert"],
+    ["Третий отзыв про нейрофотосессию или AI-видео для бренда.","Third review about an AI photoshoot or brand video.","Имя Фамилия","Name Surname","бренд одежды","fashion brand"],
+  ];
+  let ri=0;
+  function renderReview(){
+    $("#review").innerHTML = `<div class="review__top"><span class="cap">${T("Отзывы","Reviews")}</span><span class="rdots">${R.map((_,i)=>`<i class="${i===ri?"on":""}"></i>`).join("")}</span></div>
+      <div class="review__q">${R.map((r,i)=>`<blockquote class="${i===ri?"on":""}">${T(r[0],r[1])}</blockquote>`).join("")}</div>
+      <div class="review__who"><span class="ph"></span><div><b>${T(R[ri][2],R[ri][3])}</b><span>${T(R[ri][4],R[ri][5])}</span></div></div>`;
+  }
+  function nextReview(){ ri=(ri+1)%R.length; renderReview(); }
+  let rT=setInterval(nextReview,6000);
+  $("#review").addEventListener("click",()=>{clearInterval(rT);nextReview();rT=setInterval(nextReview,6000)});
+
+  /* ---------- плеер, страницы, блик ---------- */
+  /* ---------- плеер: два ролика по кругу ---------- */
+  const SHOW_PLAYER = false; // плеер временно скрыт
+  const CLIPS=[
+    {src:"media/reel-city.mp4",poster:"media/reel-city.jpg",ru:"Ночной город",en:"Night city"},
+    {src:"media/reel-scooter.mp4",poster:"media/reel-scooter.jpg",ru:"Вечерняя поездка",en:"Evening ride"},
+  ];
+  const vid=$("#vid"), box=$("#video"); let ci=0;
+  const mmss=t=>isFinite(t)?`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`:"0:00";
+  function clipTitle(){ $("#vtitle").innerHTML=L(CLIPS[ci].ru,CLIPS[ci].en); $("#vtag").textContent=`${ci+1} / ${CLIPS.length}`; }
+  function loadClip(i,play=true){ ci=(i+CLIPS.length)%CLIPS.length; vid.poster=CLIPS[ci].poster; vid.src=CLIPS[ci].src; clipTitle(); $(".prog i").style.width="0"; if(play) vid.play().catch(()=>{}); }
+  vid.addEventListener("ended",()=>loadClip(ci+1));
+  vid.addEventListener("loadedmetadata",()=>{$("#vdur").textContent=mmss(vid.duration)});
+  vid.addEventListener("timeupdate",()=>{$("#vcur").textContent=mmss(vid.currentTime);$(".prog i").style.width=(vid.currentTime/vid.duration*100||0)+"%"});
+  vid.addEventListener("play",()=>box.classList.add("playing"));
+  vid.addEventListener("pause",()=>box.classList.remove("playing"));
+  $("#play").addEventListener("click",()=>vid.paused?vid.play():vid.pause());
+  $("#vprev").addEventListener("click",()=>loadClip(ci-1));
+  $("#vnext").addEventListener("click",()=>loadClip(ci+1));
+  if (SHOW_PLAYER) loadClip(0);
+  const pages=$("#pages"), sw=$("#swipe");
+  const swipeTxt=()=>{sw.innerHTML=`${T("График и отзывы","Schedule & reviews")}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`};
+  sw.addEventListener("click",()=>pages.scrollTo({left:pages.scrollWidth,behavior:"smooth"}));
+  pages.addEventListener("scroll",()=>{const i=Math.round(pages.scrollLeft/pages.clientWidth);sw.classList.toggle("gone",i>0);document.querySelectorAll("#dots i").forEach((d,k)=>d.classList.toggle("on",k===i))},{passive:true});
+  document.querySelectorAll("#dots i").forEach((d,k)=>d.addEventListener("click",()=>pages.scrollTo({left:k*pages.clientWidth,behavior:"smooth"})));
+  document.addEventListener("pointermove",e=>{const el=e.target.closest(".lg");if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty("--mx",e.clientX-r.left+"px");el.style.setProperty("--my",e.clientY-r.top+"px")},{passive:true});
+
+  /* ---------- новые виджеты ---------- */
+  const IC = {
+    web:'<rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M8 21h8M12 18v3"/>',
+    bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+    deck:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    ai:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',
+    tg:'<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/>',
+    mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/>',
+    vk:'<path stroke="none" fill="currentColor" d="M2.5 7h3.3c.2 3.6 1.8 5.2 3 5.5V7h3.1v3.2c1.2-.1 2.5-1.6 2.9-3.2h3.1c-.5 2.2-2.2 3.8-3.3 4.5 1.1.5 3 2 3.7 4.6h-3.4c-.6-1.8-2-3.1-3-3.2v3.2h-.4C5.8 16.1 2.7 12.9 2.5 7z"/>',
+    ig:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
+    arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>', diag:'<path d="M7 17L17 7M8 7h9v9"/>',
+  };
+  const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  /* ЦЕНЫ: правь здесь */
+  const SERVICES = [
+    [IC.web,"Лендинг","Landing page","от 40 000 ₽","from 40 000 ₽"],
+    [IC.bag,"Интернет-магазин","Online store","от 95 000 ₽","from 95 000 ₽"],
+    [IC.deck,"Презентация","Presentation","от 500 ₽ / слайд","from 500 ₽ / slide"],
+    [IC.ai,"AI-фото и видео","AI photo & video","от 1 000 ₽","from 1 000 ₽"],
+  ];
+  /* КОНТАКТЫ: впиши свои ссылки */
+  const CONTACTS = [
+    [IC.tg,"Telegram","Telegram","https://t.me/username"],
+    [IC.tg,"Telegram-канал","Telegram channel","https://t.me/omalex_channel"],
+    [IC.vk,"ВКонтакте","VK","https://vk.com/"],
+    [IC.mail,"Почта","Email","mailto:hello@domain.ru"],
+    [IC.ig,"Instagram*","Instagram*","https://instagram.com/marinka_orlova"],
+  ];
+  const FEATURED = [3,4,2]; // какие проекты показывать в «Избранных»
+  function renderWidgets(){
+    const h=new Date().getHours();
+    $("#hello").textContent = h>=5&&h<12?T("Доброе утро 👋","Good morning 👋"):h<17&&h>=12?T("Добрый день 👋","Good afternoon 👋"):h>=17&&h<23?T("Добрый вечер 👋","Good evening 👋"):T("Доброй ночи 👋","Good night 👋");
+    $("#apcount").innerHTML = T(`${APPS.length} проектов`,`${APPS.length} projects`);
+    $("#svc2").innerHTML = `<h3 class="wh">${T("Услуги и стоимость","Services & pricing")}<span class="wh__go">${ic(IC.arrow)}</span></h3>
+      <ul class="sv">${SERVICES.map(x=>`<li><span class="sv__i">${ic(x[0])}</span><span class="sv__n">${T(x[1],x[2])}</span><span class="sv__p">${T(x[3],x[4])}</span></li>`).join("")}</ul>
+      <button class="b b--soft wbtn" data-open="w-price">${T("Все услуги","All services")} ${ic(IC.arrow)}</button>`;
+    $("#cont2").innerHTML = `<h3 class="wh">${T("Контакты","Contacts")}</h3>
+      <div class="ct">${CONTACTS.map(x=>`<a href="${x[3]}" target="_blank" rel="noopener" aria-label="${x[1]}">${ic(x[0])}<span>${T(x[1],x[2])}</span>${ic(IC.diag)}</a>`).join("")}</div>`;
+    $("#feat").innerHTML = `<div class="ft__h"><h3 class="wh">${T("Избранные проекты","Featured projects")}</h3><button class="ft__all" data-open="w-works">${T("Все работы","All work")} ${ic(IC.arrow)}</button></div>
+      <div class="ft">${FEATURED.map(i=>{const P=PROJ[i];return `<button class="ft__c" data-open="w-project" data-proj="${i}" data-title-ru="${P[0]}" data-title-en="${P[1]}">${CASES[SLUGS[i]]?.cover?`<img class="ft__img" src="${CASES[SLUGS[i]].cover}" alt="">`:`<span class="ph ft__img" data-ph="обложка"></span>`}<span class="ft__b"><span><b>${T(P[5],P[6])}</b><span>${T(P[7],P[8])}</span></span>${ic(IC.diag)}</span></button>`}).join("")}</div>`;
+    const sd=Sched.startDate();
+    $("#availSub").textContent = sd ? T(`старт новых — с ${new Date(sd).toLocaleDateString("ru-RU",{day:"numeric",month:"long",timeZone:"UTC"})}`,`new projects from ${new Date(sd).toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC"})}`) : T("отвечаю в течение дня","reply within a day");
+  }
+  $("#svc2").addEventListener("click",e=>{ if(innerWidth<=720 && !e.target.closest("button")) MO.open("w-price"); });
+  function all(){ renderWidgets(); renderSched(); renderReview(); renderClock(); swipeTxt(); clipTitle(); }
+  all();
+  new MutationObserver(all).observe(root,{attributes:true,attributeFilter:["lang"]});
+  setInterval(()=>{ renderClock(); renderSched(); }, 30000);
+})();
+</script>
+</body>
+</html>
